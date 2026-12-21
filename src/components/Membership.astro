@@ -1,0 +1,35 @@
+---
+import { steps, tiers } from '../data/site';
+---
+<section class="floor" id="membership">
+  <div class="floor__tag"><span>06 — Membership</span></div>
+  <div class="lead">
+    <h2>Open to people<br />who build.</h2>
+    <p>There is no day pass and no queue at the door. Membership is applied for, and it is a yes or a no.</p>
+  </div>
+  <div class="steps">
+    {steps.map((s) => (
+      <div class="step">
+        <span>{s.label}</span>
+        <h3>{s.heading}</h3>
+        <p>{s.note}</p>
+      </div>
+    ))}
+  </div>
+  <div class="tiers">
+    {tiers.map((t) => (
+      <div class:list={['tier', t.featured && 'tier--pick']}>
+        <span class="tier__note">{t.note}</span>
+        <span class="tier__price">{t.price}<small>{t.unit}</small></span>
+        <ul>{t.items.map((i) => <li>{i}</li>)}</ul>
+        {t.cta && (
+          <a
+            class:list={['btn', t.featured ? 'btn--onbright' : 'btn--ghost']}
+            href={t.cta.href}
+            target="_blank"
+            rel="noopener">{t.cta.label}</a>
+        )}
+      </div>
+    ))}
+  </div>
+</section>

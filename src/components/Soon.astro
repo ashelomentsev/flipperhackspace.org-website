@@ -1,0 +1,37 @@
+---
+/**
+ * The whole of the pre-launch placeholder: the hero, on its own.
+ *
+ * It reuses the full site's hero primitives unchanged — same orange ground,
+ * same eyebrow, same chip, same device screen — so the placeholder and the
+ * site that replaces it are visibly the same thing. Only `.soon` in
+ * global.css differs, and all it does is centre this in the viewport.
+ */
+import FlipperScreen from './FlipperScreen.astro';
+import { site, links, placeholder } from '../data/site';
+---
+<header class="hero">
+  <div class="hero__in">
+    <div>
+      <div class="hero__eyebrow mono">
+        <span class="kata">フリッパー</span>
+        {placeholder.eyebrow.map((e) => <span>{e}</span>)}
+      </div>
+      <h1>
+        {placeholder.heading[0]}<br />{placeholder.heading[1]}<br />
+        <span class="chip">{placeholder.chip}</span>
+      </h1>
+      <p class="hero__sub">{site.strapline}</p>
+      <div class="hero__cta">
+        <a class="btn btn--onbright" href={links.telegram} target="_blank" rel="noopener">
+          Apply on Telegram
+        </a>
+      </div>
+      <p class="soon__contact mono">
+        <span>{placeholder.note}</span>
+        <a href={`mailto:${site.email}`}>{site.email}</a>
+      </p>
+    </div>
+    <FlipperScreen mode="soon" />
+  </div>
+</header>

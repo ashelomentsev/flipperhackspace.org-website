@@ -1,0 +1,58 @@
+---
+import { links, join } from '../data/site';
+---
+<section class="floor join" id="join">
+  <div class="floor__tag"><span>08 — Apply</span></div>
+  <div class="join__cols">
+    <div>
+      <h2>{join.heading[0]}<br />{join.heading[1]}</h2>
+      <p class="join__lede">{join.lede}</p>
+      <div class="hero__cta">
+        <a class="btn" href={links.telegram} target="_blank" rel="noopener">Apply on Telegram</a>
+      </div>
+      <div class="counter">{join.counter}</div>
+      <p class="join__note mono">{join.counterNote}</p>
+    </div>
+    <div class="join__side">
+      <h3>{join.newsletterHeading}</h3>
+      <p>{join.newsletterNote}</p>
+      <!--
+        STUB — no backend. Nothing is sent and nothing is stored.
+        To go live: set data-endpoint to a Netlify Function that calls the
+        Resend contacts API (the key cannot ship in the browser), then
+        un-comment the fetch in the handler below. Add a honeypot field and
+        rate limiting on that endpoint before it is public.
+      -->
+      <form class="form" id="subscribe" data-endpoint="" data-success={join.newsletterSuccess}>
+        <input type="email" name="email" required placeholder="Your email" aria-label="Your email" autocomplete="email" />
+        <button class="btn" type="submit">Subscribe</button>
+      </form>
+      <p class="form__status mono" role="status" aria-live="polite"></p>
+      <p class="join__note mono">{join.newsletterSmall}</p>
+      <div class="join__mark">
+        <img src="/mark.webp" width="513" height="512" alt="Flipper Hackspace pixel mark: a satellite dish beside the four-storey building with the dolphin on screen" />
+        <span class="mono join__cap">Members get the sticker</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const form = document.getElementById('subscribe') as HTMLFormElement | null;
+  if (form) {
+    const status = form.parentElement!.querySelector<HTMLElement>('.form__status')!;
+    form.addEventListener('submit', (e) => {
+      e.preventDefault(); // native validation already blocked empty/malformed
+      const email = (form.elements.namedItem('email') as HTMLInputElement).value.trim();
+      void email; // TODO: send to form.dataset.endpoint
+      // const res = await fetch(form.dataset.endpoint!, {
+      //   method: 'POST',
+      //   headers: { 'Content-Type': 'application/json' },
+      //   body: JSON.stringify({ email }),
+      // });
+      form.hidden = true;
+      status.dataset.state = 'ok';
+      status.textContent = form.dataset.success || 'Subscribed.';
+    });
+  }
+</script>

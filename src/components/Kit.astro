@@ -1,0 +1,15 @@
+---
+import { kit } from '../data/site';
+---
+<section class="floor" id="kit">
+  <div class="floor__tag"><span>04 — Kit</span></div>
+  <div class="lead">
+    <h2>All the tools<br />to start building</h2>
+    <p>Shared, maintained, and booked from your phone. Induction takes twenty minutes.</p>
+  </div>
+  <ul class="kit">
+    {kit.map((k) => (
+      <li>{k.name} <b>{k.qty}</b></li>
+    ))}
+  </ul>
+</section>

@@ -1,0 +1,79 @@
+---
+import { Picture } from 'astro:assets';
+import { floors, scan } from '../data/site';
+import building from '../assets/building.jpg';
+---
+<section class="floor" id="building">
+  
+  <figure class="band">
+    <Picture
+      src={building}
+      formats={['avif', 'webp']}
+      widths={[800, 1400, 1680]}
+      sizes="100vw"
+      alt="Building B1 in Design District, Greenwich, with orange Flipper signage across the glass facade and a satellite dish on the roof"
+      loading="eager"
+      fetchpriority="high"
+    />
+    
+    <figcaption>
+      <h2>Community and tools.<br />One access card</h2>
+      <span class="mono">Building B1 · Design District · Architecture by SelgasCano</span>
+    </figcaption>
+  </figure>
+  <div class="facade">
+    <flipper-hackspace gap="0.0" grid="off" scenes="logo,story,surf,signals,warp,title"></flipper-hackspace>
+  </div>
+  <div class="building__rest">
+    <div class="floor__tag"><span>02 — The building</span></div>
+    <details class="scan" data-scan data-src={scan.src} data-title={scan.title}>
+      <summary class="scan__summary">
+        <span class="scan__mark" aria-hidden="true"></span>
+        <span class="scan__label">{scan.cta}</span>
+        <span class="scan__hint mono">{scan.hint}</span>
+      </summary>
+      <div class="scan__frame">
+      {/* The ground the splat streams in over. Deferred: at this width the
+          dither costs ~50ms of main thread, not worth spending on load for
+          something behind a closed panel. */}
+        <canvas class="dither" data-defer data-seed={7} data-ratio="1.9" data-w="460"></canvas>
+      </div>
+      <p class="scan__cap mono">{scan.caption}</p>
+    </details>
+    <div class="dir">
+      {floors.map((f) => (
+        <div class="dir__row">
+          <span class="dir__no">{f.no}</span>
+          <h3>{f.name}</h3>
+          <p>{f.note}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+  /* The splat viewer is a third-party WebGL frame with a large scene behind
+     it. Building both it and the dither ground on first open keeps that cost
+     off page load, and keeps the third party from framing us — and reading
+     its own cookies — for readers who never open the panel. */
+  import { paintDither } from '../scripts/dither';
+  import '../../scripts/flipper-hackspace.js';
+
+  const mount = document.querySelector<HTMLDetailsElement>('[data-scan]');
+
+  mount?.addEventListener('toggle', () => {
+    if (!mount.open || mount.querySelector('iframe')) return;
+
+    const ground = mount.querySelector<HTMLCanvasElement>('canvas.dither');
+    if (ground) paintDither(ground);
+
+    const frame = document.createElement('iframe');
+    frame.src = mount.dataset.src!;
+    frame.title = mount.dataset.title!;
+    frame.loading = 'lazy';
+    frame.allow = 'fullscreen; xr-spatial-tracking; accelerometer; gyroscope';
+    frame.allowFullscreen = true;
+    mount.querySelector('.scan__frame')!.append(frame);
+  });
+</script>

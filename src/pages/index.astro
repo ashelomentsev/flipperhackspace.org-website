@@ -1,0 +1,102 @@
+---
+import Wordmark from '../components/Wordmark.astro';
+import { links, placeholder, site } from '../data/site';
+import Base from '../layouts/Base.astro';
+---
+<Base title={placeholder.title} description={placeholder.description}>
+  <main class="landing">
+    <video aria-hidden="true" autoplay muted playsinline loop preload="auto" poster="/hackspace.webp">
+      <source src="/hackspace-mobile.mp4" type="video/mp4" media="(max-width: 768px) and (prefers-reduced-motion: no-preference)" />
+      <source src="/hackspace.mp4" type="video/mp4" media="(prefers-reduced-motion: no-preference)" />
+    </video>
+    <canvas aria-hidden="true"></canvas>
+    <h1 aria-label={site.name}><Wordmark /></h1>
+    <a class="enter" href={links.join}>
+      {placeholder.cta}
+      <svg aria-hidden="true" width="22" height="18" viewBox="0 0 22 18" fill="currentColor">
+        <path d="M0 7h14V5h-2V3h-2V0h5v3h3v3h3v6h-3v3h-3v3h-5v-3h2v-2h2v-2H0z" />
+      </svg>
+    </a>
+  </main>
+</Base>
+
+<script>
+  import '../scripts/landing';
+</script>
+
+<style>
+  .landing {
+    position: relative;
+    isolation: isolate;
+    height: 100vh;
+    height: 100dvh;
+    min-height: 15rem;
+    overflow: hidden;
+    background: #ff8526;
+    color: white;
+  }
+
+  video, canvas, .landing::before, .landing::after {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+
+  video {
+    object-fit: cover;
+    filter: grayscale(1) contrast(1.16);
+    mix-blend-mode: multiply;
+  }
+
+  .landing::before, .landing::after { content: ''; }
+  .landing::before {
+    background: linear-gradient(120deg, #843606, #ff963a 45%, #522307);
+  }
+  .landing::after {
+    background:
+      radial-gradient(ellipse at 50% 42%, #130800ad, #15070342 58%, #0b0503b0),
+      linear-gradient(transparent 56%, #100601aa),
+      repeating-linear-gradient(transparent 0 2px, #10060133 2px 3px);
+  }
+  canvas { z-index: 1; }
+
+  h1, .enter {
+    position: absolute;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 2;
+  }
+  h1 {
+    top: 42%;
+    width: min(78vw, 76vh, 43rem);
+    filter: drop-shadow(0 4px 14px #15080055);
+  }
+  h1 :global(.wordmark) { width: 100%; height: auto; }
+
+  .enter {
+    top: 78%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.45em;
+    padding: 0 1.8em;
+    height: clamp(3.25rem, 7.2vh, 4.25rem);
+    max-width: 92%;
+    background: var(--orange);
+    color: var(--on-bright);
+    white-space: nowrap;
+    font: 700 clamp(.86rem, 1.15vw, 1.05rem)/1 var(--mono);
+    text-transform: uppercase;
+    text-decoration: none;
+    letter-spacing: .025em;
+    clip-path: polygon(0 10px, 10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%);
+  }
+  .enter:hover, .enter:focus-visible { background: white; }
+  .enter:active { background: #ffac50; }
+  @media (prefers-reduced-motion: no-preference) {
+    .enter, .enter svg { transition: background-color .18s, transform .18s; }
+    .enter:hover svg, .enter:focus-visible svg { transform: translateX(4px); }
+  }
+</style>

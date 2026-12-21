@@ -1,0 +1,35 @@
+---
+import { Picture } from 'astro:assets';
+import { sessions, sessionsRule } from '../data/site';
+import sessionRoom from '../assets/session-room.jpg';
+---
+<section class="floor" id="sessions">
+  <div class="floor__tag"><span>03 — Sessions</span></div>
+  <div class="lead">
+    <h2>Bench sessions</h2>
+    <p>Six a year. Someone who has built the thing, at a bench, with you — and you go home with something you made that night.</p>
+  </div>
+  <figure class="band band--session">
+    <Picture
+      src={sessionRoom}
+      formats={['avif', 'webp']}
+      widths={[800, 1400, 2048]}
+      sizes="100vw"
+      alt="A long shared table of people with laptops open and orange Flipper Zeros in front of them, a speaker presenting at a screen behind"
+      loading="lazy"
+    />
+    <figcaption><span class="mono">A bench session in progress</span></figcaption>
+  </figure>
+  <div class="ses">
+    {sessions.map((s, i) => (
+      <div class="ses__row">
+        <span class="ses__no">{String(i + 1).padStart(2, '0')}</span>
+        <span class="ses__who">
+          {s.who}{s.next && <span class="ses__next">Next</span>}
+        </span>
+        <span class="ses__build">You leave with — <b>{s.build}</b></span>
+      </div>
+    ))}
+  </div>
+  <p class="rule">{sessionsRule}</p>
+</section>

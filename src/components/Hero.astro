@@ -1,0 +1,25 @@
+---
+import FlipperScreen from './FlipperScreen.astro';
+import { site, links, eyebrow, stats } from '../data/site';
+---
+<header class="hero hero--site">
+  <div class="hero__in">
+    <div class="hero__copy">
+      <div class="hero__eyebrow mono">
+        <span class="kata">フリッパー</span>
+        {eyebrow.map((e) => <span>{e}</span>)}
+      </div>
+      <h1>Flipper Hackspace<br />Build with legends<br /><span class="chip">24/7</span></h1>
+    </div>
+    <FlipperScreen />
+    
+  </div>
+  <div class="hero__rule">
+    <p class="hero__sub">{site.strapline}</p>
+  </div>
+  <div class="strip mono">
+    {stats.map((s) => (
+      <div><b>{s.value}</b><span>{s.label}</span></div>
+    ))}
+  </div>
+</header>

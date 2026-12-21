@@ -1,0 +1,38 @@
+---
+/**
+ * The full site, while `/` is still the pre-launch placeholder.
+ *
+ * This is the page that becomes `/` at launch: move this file back to
+ * `src/pages/index.astro`, drop `src/components/Soon.astro` and the
+ * `placeholder` block in `src/data/site.ts`, and delete the basic-auth rule
+ * from `scripts/admin-headers.mjs`.
+ *
+ * Netlify guards this path with basic auth (see README, "Before launch").
+ * Astro's dev server does not — locally it is simply open.
+ */
+import Base from '../../layouts/Base.astro';
+import Nav from '../../components/Nav.astro';
+import Hero from '../../components/Hero.astro';
+import Plates from '../../components/Plates.astro';
+import Building from '../../components/Building.astro';
+import Sessions from '../../components/Sessions.astro';
+import Kit from '../../components/Kit.astro';
+import CardSection from '../../components/CardSection.astro';
+import Membership from '../../components/Membership.astro';
+import Here from '../../components/Here.astro';
+import Join from '../../components/Join.astro';
+import Footer from '../../components/Footer.astro';
+---
+<Base noindex>
+  <Nav />
+  <Hero />
+  <Plates />
+  <Building />
+  <Sessions />
+  <Kit />
+  <CardSection />
+  <Membership />
+  <Here />
+  <Join />
+  <Footer />
+</Base>

@@ -1,0 +1,21 @@
+---
+import Wordmark from './Wordmark.astro';
+import { site, links } from '../data/site';
+
+interface Props {
+  /**
+   * The placeholder's footer: who we are, and one way to reach us. Jobs and
+   * the phone stay off it — they belong to the site that is not live yet.
+   */
+  minimal?: boolean;
+}
+const { minimal = false } = Astro.props;
+---
+<footer class="mono">
+  <span class="foot__mark" role="img" aria-label="Flipper Hackspace"><Wordmark /></span>
+  <span>{site.company} · {site.companyNumber}</span>
+  <a href={`mailto:${site.email}`}>{site.email}</a>
+  {!minimal && <a href={`tel:${site.phoneHref}`}>{site.phone}</a>}
+  <a href={links.flipper} target="_blank" rel="noopener">flipper.net</a>
+  {!minimal && <a href={links.jobs} target="_blank" rel="noopener">Jobs</a>}
+</footer>

@@ -1,0 +1,25 @@
+---
+import Wordmark from './Wordmark.astro';
+import { links, placeholder } from '../data/site';
+
+interface Props {
+  /** The placeholder's nav: the wordmark and a status tag, no section links. */
+  minimal?: boolean;
+}
+const { minimal = false } = Astro.props;
+---
+<nav class="nav">
+  <span class="nav__mark" role="img" aria-label="Flipper Hackspace"><Wordmark /></span>
+  {minimal ? (
+    <span class="nav__tag mono">{placeholder.tag}</span>
+  ) : (
+    <span class="nav__links">
+      <a href="#space">The space</a>
+      <a href="#building">The building</a>
+      <a href="#sessions">Sessions</a>
+      <a href="#kit">Kit</a>
+      <a href="#membership">Membership</a>
+      <a class="btn" href={links.telegram} target="_blank" rel="noopener">Apply</a>
+    </span>
+  )}
+</nav>

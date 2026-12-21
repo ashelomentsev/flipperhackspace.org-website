@@ -1,0 +1,35 @@
+---
+import { card } from '../data/site';
+---
+<section class="floor" id="card">
+  <div class="floor__tag"><span>05 — The card</span></div>
+  <div class="lead">
+    <h2>24/7 access with the membership</h2>
+  </div>
+  <div class="opens">
+    <div class="opens__item">
+      <h3>Personal e-wallet card</h3>
+      <div class="card">
+        <div class="card__top">
+          <img class="card__mark" src="/mark.webp" width="513" height="512" alt="" />
+          <svg class="card__nfc" viewBox="0 0 24 30" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+            <path d="M4 6a14 14 0 0 1 0 18" />
+            <path d="M10 2a20 20 0 0 1 0 26" />
+            <path d="M16 -1a26 26 0 0 1 0 32" />
+          </svg>
+        </div>
+        <span class="card__no">{card.number}</span>
+        <div class="card__foot"><span>8 Soames Walk</span><span>SE10 0AX</span></div>
+      </div>
+      <p>{card.blurb}</p>
+    </div>
+    <div class="opens__item">
+      <h3>The Telegram</h3>
+      <p>{card.telegram}</p>
+    </div>
+    <div class="opens__item">
+      <h3>The team on 03</h3>
+      <p>{card.team}</p>
+    </div>
+  </div>
+</section>

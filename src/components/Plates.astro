@@ -1,0 +1,73 @@
+---
+import { Picture } from 'astro:assets';
+import { plates } from '../data/site';
+import benchMat from '../assets/bench-mat.jpg';
+import sessionSubghz from '../assets/session-subghz.jpg';
+import sessionPair from '../assets/session-pair.jpg';
+
+const images: Record<string, ImageMetadata> = {
+  'bench-mat': benchMat,
+  'session-subghz': sessionSubghz,
+  'session-pair': sessionPair,
+};
+
+const PLATE_RATIO = 0.8; // .plate is aspect-ratio 4/5
+
+/**
+ * object-fit: cover scales the source to FILL the plate, so a landscape photo
+ * gets painted far wider than its box and `sizes` must describe that painted
+ * width — give it the box width and the browser picks a candidate it upscales.
+ * A portrait source (ratio below 0.8) covers on width alone, so for those the
+ * painted width IS the box width.
+ *   landscape 1.62: desktop (30/0.8)*1.62 = 60vw, mobile (92/0.8)*1.62 = 186vw
+ *   portrait  0.67: desktop 30vw,                 mobile 92vw
+ *
+ * Three widths to describe, because the grid is 3-up, then 2-up with the last
+ * plate spanning the row, then 1-up. The spanning plate is a 2:1 letterbox, so
+ * a landscape source covers it on width alone and needs no factor.
+ */
+function sizesFor(img: ImageMetadata, wide: boolean) {
+  const factor = Math.max(1, img.width / img.height / PLATE_RATIO);
+  const tablet = wide ? '92vw' : `${Math.round(46 * factor)}vw`;
+  return `(max-width: 560px) ${Math.round(92 * factor)}vw, (max-width: 820px) ${tablet}, ${Math.round(30 * factor)}vw`;
+}
+
+/** Never ask for a candidate wider than the source — sharp would upscale it. */
+function widthsFor(img: ImageMetadata) {
+  const w = [600, 900, 1400, 1800].filter((n) => n < img.width);
+  return [...w, img.width];
+}
+---
+<section class="floor" id="space">
+  <div class="floor__tag"><span>01 — What it is</span></div>
+  <div class="lead">
+    <h2>Bring the project.<br />We have the rest.</h2>
+    <p>Somewhere between a lab, a workshop and a cool place to hang out with nerds. Come with a half-finished board and leave with it working.</p>
+  </div>
+  <div class="plates">
+    {plates.map((p, i) => (
+      <figure class:list={['plate', p.slot ? 'plate--slot' : 'plate--photo']}>
+        {p.slot ? (
+          <canvas class="dither" data-seed={p.seed} data-ratio="0.8"></canvas>
+        ) : (
+          <Picture
+            src={images[p.image!]}
+            formats={['avif', 'webp']}
+            widths={widthsFor(images[p.image!])}
+            sizes={sizesFor(images[p.image!], i === plates.length - 1)}
+            alt={p.alt!}
+            loading="lazy"
+          />
+        )}
+        <div class="plate__head"><h3>{p.heading}</h3></div>
+        <figcaption class="plate__label"><span>{p.left}</span><span>{p.right}</span></figcaption>
+      </figure>
+    ))}
+  </div>
+</section>
+
+<script>
+  /* Placeholder plates: a Bayer-dithered field standing in for a photo we do
+     not have yet. Importing paints them and keeps them following the theme. */
+  import '../scripts/dither';
+</script>

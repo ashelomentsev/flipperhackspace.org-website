@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flipper Hackspace embed example</title>
+<!-- 1. Load the component once per page (host flipper-hackspace.js next to this file) -->
+<script src="flipper-hackspace.js" defer></script>
+<style>
+  body { margin: 0; background: #13100d; color: #f1e8dc; font: 16px/1.5 system-ui, sans-serif; }
+  main { max-width: 1200px; margin: 0 auto; padding: 32px 16px; display: grid; gap: 40px; }
+  h2 { font-size: 14px; letter-spacing: .1em; text-transform: uppercase; color: #a09281; margin: 0 0 12px; }
+</style>
+</head>
+<body>
+<main>
+
+  <section>
+    <h2>Full loop, eight screens (as on the facade)</h2>
+    <!-- 2. Drop the tag wherever you want it. It fills the width of its container. -->
+    <flipper-hackspace></flipper-hackspace>
+  </section>
+
+  <section>
+    <h2>Continuous banner, inverted palette</h2>
+    <flipper-hackspace layout="strip" palette="inverted"></flipper-hackspace>
+  </section>
+
+  <section>
+    <h2>Only the JOIN scene with the QR code</h2>
+    <flipper-hackspace layout="strip" scenes="join"></flipper-hackspace>
+  </section>
+
+</main>
+</body>
+</html>

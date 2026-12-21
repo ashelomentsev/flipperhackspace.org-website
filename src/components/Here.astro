@@ -1,0 +1,39 @@
+---
+import { Picture } from 'astro:assets';
+import { site, links, travel } from '../data/site';
+import wayfinder from '../assets/wayfinder.png';
+---
+<section class="floor here" id="here">
+  <div class="floor__tag"><span>07 — Getting here</span></div>
+  <div class="here__grid">
+    <div class="here__copy">
+      <h2>Look for<br />the DESIGN DISTRICT sign</h2>
+      <address>{site.address.line1}<br />{site.address.line2}</address>
+      <a class="here__w3w mono" href={links.what3words} target="_blank" rel="noopener">
+        <span>what3words</span>
+        ///{site.what3words}
+      </a>
+      <div class="hero__cta">
+        <a class="btn btn--onbright" href={links.maps} target="_blank" rel="noopener">Open in maps</a>
+        <a class="btn btn--clear" href="#sessions">See the sessions</a>
+      </div>
+    </div>
+    <div class="here__side">
+      <figure class="here__way">
+        <Picture
+          src={wayfinder}
+          formats={['avif', 'webp']}
+          widths={[720, 1080, 1448]}
+          sizes="(max-width: 820px) 92vw, 42vw"
+          alt="From North Greenwich station, turn right and walk past Design District. Flipper Hackspace is the next building."
+          loading="lazy"
+        />
+      </figure>
+      <div class="here__facts">
+        {travel.map((t) => (
+          <div><span>{t.from}</span><b>{t.time}</b></div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,21 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# The basic-auth rule guarding /hq/ (the full site, while / is a placeholder)
+# is NOT here: it carries a password, so `scripts/admin-headers.mjs` writes it
+# into dist/_headers at build time from ADMIN_BASIC_AUTH. See the README.
+
+[[headers]]
+  for = "/_astro/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
