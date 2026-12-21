@@ -5,9 +5,9 @@ import Base from '../layouts/Base.astro';
 ---
 <Base title={placeholder.title} description={placeholder.description}>
   <main class="landing">
-    <video aria-hidden="true" autoplay muted playsinline loop preload="auto" poster="/hackspace.webp">
-      <source src="/hackspace-mobile.mp4" type="video/mp4" media="(max-width: 768px) and (prefers-reduced-motion: no-preference)" />
-      <source src="/hackspace.mp4" type="video/mp4" media="(prefers-reduced-motion: no-preference)" />
+    <video aria-hidden="true" autoplay muted playsinline loop preload="auto" poster={import.meta.env.BASE_URL + 'hackspace.webp'}>
+      <source src={import.meta.env.BASE_URL + 'hackspace-mobile.mp4'} type="video/mp4" media="(max-width: 768px) and (prefers-reduced-motion: no-preference)" />
+      <source src={import.meta.env.BASE_URL + 'hackspace.mp4'} type="video/mp4" media="(prefers-reduced-motion: no-preference)" />
     </video>
     <canvas aria-hidden="true"></canvas>
     <h1 aria-label={site.name}><Wordmark /></h1>

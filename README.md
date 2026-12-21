@@ -1,21 +1,34 @@
 # Flipper Hackspace — landing page
 
-The landing page for `hackspace.flipper.net`. Astro 5, one static build.
+The public homepage and the [member guide](https://flipperhackspace.org/welcome/)
+are served as static HTML. The [member Wiki](https://hackspacewiki.netlify.app/)
+is a separate site.
 
-The members' wiki lives in its own repo,
-[flipperhackspacewiki](https://github.com/ashelomentsev/flipperhackspacewiki),
-and deploys on its own Netlify site.
+## GitHub Pages
 
-**Until launch, `/` is a placeholder.** The full landing page is still built and
-still here — it sits at `/hq/`, behind a password. See
-[Before launch](#before-launch).
+In **Settings → Pages**, select **GitHub Actions** as the publishing source.
+Keep the custom domain set to `flipperhackspace.org`. Push to `main` or run
+**Publish GitHub Pages** from Actions. The workflow uses the Pages URL to
+build asset paths and canonical links, then uploads only `dist-pages/`.
+
+The public build starts from the two wrappers in `github-pages/pages/`. They
+render the original Astro pages. The full site at `src/pages/hq/` stays in
+source and is excluded from this build. GitHub Pages does not apply Netlify's
+password rules. Never upload the Netlify `dist/` folder to Pages.
+
+Use Node 22 to build locally. The default public URL comes from `CNAME`.
+Set `PAGES_URL` to test another deployment, including a project path.
 
 ```bash
-npm install
-npm run dev      # http://localhost:4321
-npm run build    # -> dist/
-npm run check    # astro + TypeScript diagnostics
+npm ci
+npm run check
+npm run build:pages
+# Local preview for the custom domain build
+python3 -m http.server 8080 --directory dist-pages
 ```
+
+The original Netlify build is still available with `npm run build`. Use
+`npm run dev` to work on the Astro sources, including the local /hq/ page.
 
 ## Where things are
 
@@ -28,7 +41,7 @@ npm run check    # astro + TypeScript diagnostics
 | `src/assets/` | Source photography, processed at build time by `astro:assets`. |
 | `public/` | Files served as-is: pixel mark, favicon, OG image, robots.txt. |
 | `src/pages/` | The video homepage, `welcome.astro` (member guide) and `hq/` (full site). |
-| `scripts/` | Build steps that run after Astro. Just the basic-auth rule for `/hq/`. |
+| `scripts/` | GitHub Pages export and Netlify access rules. |
 
 ## Design system notes
 
@@ -117,7 +130,7 @@ The animated traces are drawn by `src/scripts/landing.ts`.
 The earlier placeholder is preserved at commit `3b9970f`. To restore its
 layout, run `git restore --source=3b9970f -- src/pages/index.astro`.
 
-### Setting the password
+### Setting the Netlify password
 
 `scripts/admin-headers.mjs` writes `dist/_headers` at build time with a
 basic-auth rule on `/hq`, reading the credentials from `ADMIN_BASIC_AUTH`
@@ -146,7 +159,7 @@ photographs are reachable by anyone who knows the exact URL; nothing links to
 them, and the names are hashes. If that is not good enough, the full site has to
 come out of the production build altogether rather than be hidden inside it.
 
-### Undoing it at launch
+### Launching the full site on Netlify
 
 1. Move `src/pages/hq/index.astro` to `src/pages/index.astro`, replacing the
    placeholder. Adjust the relative imports and drop `noindex` from its `<Base>`.

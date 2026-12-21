@@ -10,7 +10,7 @@ import { guide, welcome, wiki } from '../data/welcome';
 ---
 <Base title={welcome.title} description={welcome.description} noindex>
   <nav class="nav" aria-label="Member guide">
-    <a class="nav__mark" href="/" aria-label="Flipper Hackspace home"><Wordmark /></a>
+    <a class="nav__mark" href={import.meta.env.BASE_URL} aria-label="Flipper Hackspace home"><Wordmark /></a>
     <div class="nav__links">
       <a href="#start">First visit</a>
       <a href="#here">Getting here</a>
