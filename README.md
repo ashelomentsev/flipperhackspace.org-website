@@ -6,10 +6,17 @@ is a separate site.
 
 ## GitHub Pages
 
-In **Settings → Pages**, select **GitHub Actions** as the publishing source.
-Keep the custom domain set to `flipperhackspace.org`. Push to `main` or run
-**Publish GitHub Pages** from Actions. The workflow uses the Pages URL to
-build asset paths and canonical links, then uploads only `dist-pages/`.
+The site GitHub Pages serves is the plain HTML in `docs/`, committed to `main`.
+On every push to `main`, the **Publish GitHub Pages** workflow uploads `docs/`
+exactly as committed; nothing is built on GitHub. In **Settings → Pages** keep
+the source on **GitHub Actions** and the custom domain on
+`flipperhackspace.org`, and tick **Enforce HTTPS**. (Deploying from the branch,
+folder `/docs`, would serve the same files without the workflow.)
+
+After changing anything in `src/` or `public/`, run `npm run build:pages` and
+commit the updated `docs/` in the same commit. The build empties `docs/` first,
+writes readable (unminified) HTML, CSS and JS, and fails if a private page or
+a missing asset would be published.
 
 The public build starts from the two wrappers in `github-pages/pages/`. They
 render the original Astro pages. The full site at `src/pages/hq/` stays in
@@ -24,7 +31,7 @@ npm ci
 npm run check
 npm run build:pages
 # Local preview for the custom domain build
-python3 -m http.server 8080 --directory dist-pages
+python3 -m http.server 8080 --directory docs
 ```
 
 The original Netlify build is still available with `npm run build`. Use
